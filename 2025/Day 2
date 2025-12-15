@@ -1,0 +1,269 @@
+input_char = """655-1102,2949-4331,885300-1098691,1867-2844,20-43,4382100-4484893,781681037-781860439,647601-734894,2-16,180-238,195135887-195258082,47-64,4392-6414,6470-10044,345-600,5353503564-5353567532,124142-198665,1151882036-1151931750,6666551471-6666743820,207368-302426,5457772-5654349,72969293-73018196,71-109,46428150-46507525,15955-26536,65620-107801,1255-1813,427058-455196,333968-391876,482446-514820,45504-61820,36235767-36468253,23249929-23312800,5210718-5346163,648632326-648673051,116-173,752508-837824"""
+input = input_char.split(",")
+
+example = """11-22,95-115,998-1012,1188511880-1188511890,222220-222224,
+1698522-1698528,446443-446449,38593856-38593862,565653-565659,
+824824821-824824827,2121212118-2121212124"""
+exinput = example.split(",")
+input[0].split("-")
+
+# exvalues_char = list(map(str, exvalues))
+
+input[0].split("-")
+
+exvalues = []
+values = []
+for i in exinput:
+    for j in range(int(i.split("-")[0]), int(i.split("-")[1])+1):
+        exvalues.append(j)
+
+values.sort()
+
+len(values) #2259304
+len(set(values))
+
+# Remove all the valid ID's, so that we can add up all the invalid ID's that are left
+# An invalid ID value has a repeating (sequence of) number(s)
+
+
+values_char = list(map(str, values))
+inval_values_1 = []
+exinval = []
+
+charset = set(values_char) - set(inval_values_1)
+import time
+from random import sample
+
+n = 00001
+n2=1
+n3=1
+n4=1
+n5=1
+
+start_time = time.time()
+for word in values_char:
+    if len(set(list(word))) ==1:
+        exinval.append(word)
+        #all values of 1-999 now checked
+
+    else:
+        if len(word) % 2 == 0 and len(word) > 3:
+            pattern = word[:2]
+            if word == pattern * (len(word)//2):
+                exinval.append(word)
+
+
+        if len(word) %3 == 0 and len(word)>5:
+            pattern = word[:3]
+            if word == pattern * (len(word)//3):
+                exinval.append(word)
+
+        if len(word) == 8:
+            pattern = word[:4]
+            if word == pattern * (len(word)//4):
+                exinval.append(word)
+          
+        if len(word) == 10:
+            pattern = word[:5]
+            if word == pattern * (len(word)//5):
+                exinval.append(word)
+
+            # for x in range(1, int(len(word)/2)):
+            #     all(word[:2] == word[x*2:(x+1)*2]):
+            #         inval_values_1.append(word)
+                    # all values checked for repeating patterns of length 2
+sum(list(set(map(int, exinval))))
+
+charset = set(values_char) - set(inval_values_1)
+timediff = time.time() - start_time
+print("--- %s seconds ---" % (timediff))
+timediff / n * len(values_char)/60/60
+
+# charset
+inval_values_1
+len(inval_values_1)
+sum(list(map(int,inval_values_1))) #28998492715 28915664433 #14090607428 #13770903043 #43414997037
+inval_ints = list(map(int, inval_values_1))
+inval_ints.sort()
+inval_ints
+
+
+filtered = [n for n in list(charset) if len(str(n)) > 9]
+filtered.sort()
+print(filtered[95000:100000])
+len(filtered)
+
+subcharset = list(charset)[1:10]
+for word in subcharset:
+    print(len(word))
+    print(len(word) % 2 == 0 and len(word) > 3)
+    print(len(word) % 3 == 0 and len(word) > 5)
+
+values_char_len3 = [v for v in values_char if len(v) < 4]
+values_char_len4 = [v for v in values_char if len(v) == 4]
+values_char_len5 = [v for v in values_char if len(v) == 5]
+values_char_len6 = [v for v in values_char if len(v) == 6]
+values_char_len7 = [v for v in values_char if len(v) == 7]
+values_char_len8 = [v for v in values_char if len(v) == 8]
+values_char_len9 = [v for v in values_char if len(v) == 9]
+values_char_len10 = [v for v in values_char if len(v) == 10]
+
+pattern10 = []
+for word in values_char_len10:
+    pattern = word[:5]
+    if word == pattern * (len(word)//5):
+        pattern10.append(word)
+print(pattern10)
+
+pattern9 = []
+for word in values_char_len9:
+    pattern = word[:3]
+    if word == pattern * (len(word)//3):
+        pattern9.append(word)
+print(pattern9)
+
+pattern8 = []
+for word in values_char_len8:
+    pattern = word[:4]
+    if word == pattern * (len(word)//4):
+        pattern8.append(word)
+    pattern = word[:2]
+    if word == pattern * (len(word)//2):
+        pattern8.append(word)    
+print(pattern8)
+
+pattern6 = []
+for word in values_char_len6:
+    pattern = word[:3]
+    if word == pattern * (len(word)//3):
+        pattern6.append(word)
+    pattern = word[:2]
+    if word == pattern * (len(word)//2):
+        pattern6.append(word)    
+print(pattern6)
+
+pattern4= []
+for word in values_char_len4:
+    pattern = word[:2]
+    if word == pattern * (len(word)//2):
+        pattern4.append(word)
+print(pattern4)
+
+patternrepeat = []
+for word in values_char:
+    if len(set(list(word))) == 1:
+        patternrepeat.append(word)
+print(patternrepeat)
+
+len(pattern10 + pattern4 + pattern9 + pattern8 + pattern6)
+len(pattern10 + pattern4 + pattern9 + pattern8 + pattern6 + patternrepeat)
+inval_values_2 = list(set(pattern10 + pattern4 + pattern9 + pattern8 + pattern6 + patternrepeat))
+len(inval_values_2)
+sum(list(map(int, list(set(pattern10 + pattern4 + pattern9 + pattern8 + pattern6 + patternrepeat))))) # 23562129080
+
+sum(list(map(int, inval_values_2))) + 5353535353 #int(set(inval_values_1) - set(inval_values_2)) #28915664433
+len(list(set(inval_values_1)))
+
+exchars = list(map(int, charset))
+exchars.sort()
+exchars[:100]
+
+inval_values_3 = list(set(inval_values_2) - set(patternrepeat))
+sum(map(int, inval_values_3))
+
+inval_values_4 = []
+for word in values_char:
+    if len(word) ==2:
+        pattern = word[0]
+        if word == pattern * 2:
+            inval_values_4.append(word)
+
+    if len(word)  == 4 and len(word) > 2:
+        pattern = word[:2]
+        if word == pattern * (len(word)//2):
+            inval_values_4.append(word)
+
+    if len(word)  == 6 and len(word)>5:
+        pattern = word[:3]
+        if word == pattern * (len(word)//3):
+           inval_values_4.append(word)
+
+    if len(word) == 8:
+        pattern = word[:4]
+        if word == pattern * (len(word)//4):
+            inval_values_4.append(word)
+        
+    if len(word) == 10:
+        pattern = word[:5]
+        if word == pattern * (len(word)//5):
+           inval_values_4.append(word)
+len(inval_values_4) #722
+sum(list(map(int, inval_values_4)))
+len(list(set(map(int, inval_values_4)))) #722
+sum(list(set(map(int, inval_values_4)))) #21898734247 28905248732
+
+
+
+
+
+
+
+
+from collections import Counter
+from matplotlib import pyplot as plt
+
+# Count frequency of each length
+lengths = [len(v) for v in values_char]
+freq = Counter(lengths)
+
+# Plot
+plt.bar(freq.keys(), freq.values())
+plt.xlabel("Character length")
+plt.ylabel("Frequency")
+plt.title("Frequency of character lengths in list")
+plt.show()
+
+
+inval_values_5 = []
+for word in values_char:
+    pattern = word[0]
+    if word == pattern * len(word) and len(word) >1:
+        # print(word)
+        inval_values_5.append(word)
+
+    if len(word) %2  == 0 and len(word) >3:
+        pattern = word[:2]
+        if word == pattern * (len(word)//2):
+            # print(pattern)
+            # print(word)
+            inval_values_5.append(word)
+
+    # if len(word)  == 6:
+    #     pattern = word[:3]
+    #     if word == pattern * (len(word)//3):
+    #        inval_values_5.append(word)
+
+    if len(word) == 8:
+        pattern = word[:4]
+        if word == pattern * (len(word)//4):
+            inval_values_5.append(word)
+        
+    if len(word) == 10:
+        pattern = word[:5]
+        if word == pattern * (len(word)//5):
+           inval_values_5.append(word)
+
+    if len(word) %3 == 0 and len(word) >5:
+        pattern = word[:3]
+        if word == pattern * (len(word)//3):
+           inval_values_5.append(word)
+
+len(inval_values_5) #898
+sum(list(map(int, inval_values_5)))
+len(list(set(map(int, inval_values_5)))) #867
+sum(list(set(map(int, inval_values_5)))) #28915664389 28915668236
+
+subset5 = inval_values_5[0:20]
+for word in subset5:
+    pattern = word[:2]
+    print(pattern)
