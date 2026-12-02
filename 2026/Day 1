@@ -1,8 +1,6 @@
 # Create
 #initial data
 
-1+1
-2*2
 Test = """57
 57
 55
@@ -31,4 +29,40 @@ testinput
 from collections import Counter
 counts = Counter(testinput)
 counts.most_common(3)
+counts.most_common(3)[1][1]
+#-------
 
+with open(r"C:\Users\joep.rutgers\OneDrive - Royal van Lent Shipyard - Feadship\Documents\Python\AoC\AoC\2026\Day1_input") as f:
+    file = f.read()
+
+input = file.split('\n')
+counts = Counter(input)
+int(counts.most_common(3)[0][0]) * int(counts.most_common(3)[1][0]) * int(counts.most_common(3)[2][0])
+
+# Part 1 complete
+
+#-------
+
+# Test input is the same
+
+testcounts = Counter(testinput)
+testcounts = testcounts.most_common()
+le = len(testcounts)
+tail = testcounts[le-3:le]
+int(tail[0][0])*int(tail[2][0])*int(tail[1][0])
+
+tail
+
+#--------
+
+countsmost = counts.most_common()
+le = len(countsmost)
+tail = countsmost[le-3:le]
+int(tail[0][0])*int(tail[2][0])*int(tail[1][0])
+le
+tail
+input
+counts[498]
+counts
+
+#Solved!
