@@ -1,1 +1,34 @@
 # Create
+#initial data
+
+1+1
+2*2
+Test = """57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76"""
+
+testinput = Test.split('\n')
+testinput
+
+from collections import Counter
+counts = Counter(testinput)
+counts.most_common(3)
+
